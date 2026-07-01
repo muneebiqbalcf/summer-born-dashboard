@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The gap that closes — summer-born decision</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+:root{--ink:#23314E;--inkSoft:#5B6781;--paper:#E9EDEE;--panel:#FFFFFF;--amber:#D98A2B;--teal:#2F6F7E;--brick:#B5482E;--line:#CAD3D5;--faint:#DDE4E5;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Hanken Grotesk',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;}
+.sb-root{padding:18px 14px;min-height:100vh;}
+.sb-wrap{max-width:760px;margin:0 auto;}
+.sb-head{padding:6px 4px 18px;}
+.sb-eyebrow{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--inkSoft);}
+.sb-h1{font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:clamp(30px,7vw,46px);line-height:1.02;margin:8px 0 10px;letter-spacing:-.01em;}
+.sb-lead{font-size:15px;line-height:1.5;color:var(--inkSoft);max-width:60ch;margin:0;}
+.sb-tabs{display:flex;gap:4px;flex-wrap:wrap;margin:4px 0 0;}
+.sb-tab{font-family:'Hanken Grotesk',sans-serif;font-size:13.5px;font-weight:600;color:var(--inkSoft);background:transparent;border:1px solid transparent;border-radius:9px 9px 0 0;padding:10px 14px;cursor:pointer;transition:background .15s,color .15s;}
+.sb-tab:hover{color:var(--ink);}
+.sb-tab.is-on{background:var(--panel);color:var(--ink);box-shadow:0 -1px 0 var(--line) inset;}
+.sb-panel{background:var(--panel);border:1px solid var(--line);border-radius:0 14px 14px 14px;padding:22px 20px;box-shadow:0 1px 2px rgba(35,49,78,.04);}
+.sb-h2{font-family:'Fraunces',serif;font-weight:600;font-size:21px;margin:0 0 3px;letter-spacing:-.01em;}
+.sb-h3{font-family:'Fraunces',serif;font-weight:600;font-size:16px;margin:26px 0 6px;}
+.sb-sub{font-size:13.5px;color:var(--inkSoft);margin:0 0 16px;line-height:1.45;}
+.sb-note{font-size:13px;color:var(--inkSoft);line-height:1.55;margin:14px 0 0;border-left:2px solid var(--faint);padding-left:12px;}
+.sb-note strong{color:var(--ink);}
+.sb-row-between{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px;}
+.sb-seg{display:inline-flex;background:var(--paper);border-radius:9px;padding:3px;flex-shrink:0;}
+.sb-segbtn{font-family:'Space Mono',monospace;font-size:11.5px;font-weight:700;letter-spacing:.02em;color:var(--inkSoft);background:transparent;border:none;border-radius:7px;padding:7px 12px;cursor:pointer;transition:background .15s,color .15s;}
+.sb-segbtn.is-on{background:var(--panel);color:var(--ink);box-shadow:0 1px 2px rgba(35,49,78,.1);}
+.sb-chartbox{width:100%;}
+.sb-chartbox svg{width:100%;height:auto;display:block;overflow:visible;}
+.sb-dot{cursor:pointer;}
+.sb-hit{cursor:pointer;fill:transparent;}
+.sb-bar{cursor:pointer;transition:opacity .12s;}
+.sb-bar:hover{opacity:.82;}
+.sb-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;}
+.sb-stat{flex:1;min-width:130px;background:var(--paper);border-radius:11px;padding:13px 14px;}
+.sb-stat-v{font-family:'Space Mono',monospace;font-size:24px;font-weight:700;line-height:1;}
+.sb-stat-l{font-size:12px;color:var(--inkSoft);margin-top:5px;line-height:1.35;}
+.sb-legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;}
+.sb-chip{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--inkSoft);}
+.sb-chip i{width:11px;height:11px;border-radius:3px;display:inline-block;}
+#sb-tip{position:fixed;z-index:50;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .12s;background:var(--ink);color:#fff;border-radius:10px;padding:11px 13px;max-width:250px;box-shadow:0 6px 20px rgba(35,49,78,.28);}
+#sb-tip.on{opacity:1;transform:translateY(0);}
+.sb-tip-h{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.04em;text-transform:uppercase;opacity:.75;margin-bottom:4px;}
+.sb-tip-n{font-size:14px;font-weight:700;margin-bottom:5px;}
+.sb-tip-b{font-size:12px;line-height:1.45;opacity:.88;}
+.sb-weigh{display:grid;grid-template-columns:1fr 1.15fr;gap:22px;align-items:start;margin-top:6px;}
+.sb-meter{position:sticky;top:8px;}
+.sb-needle{transition:all .5s cubic-bezier(.34,1.56,.64,1);}
+.sb-verdict{background:var(--paper);border-left:3px solid;border-radius:10px;padding:12px 14px;margin-top:6px;}
+.sb-verdict-l{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--inkSoft);}
+.sb-verdict-v{font-family:'Fraunces',serif;font-size:17px;font-weight:600;line-height:1.2;margin-top:3px;}
+.sb-factors{display:flex;flex-direction:column;gap:8px;}
+.sb-factor{display:flex;gap:11px;text-align:left;background:var(--paper);border:1px solid transparent;border-radius:11px;padding:12px 13px;cursor:pointer;transition:border-color .15s,background .15s;font-family:inherit;width:100%;}
+.sb-factor:hover{border-color:var(--line);}
+.sb-factor.is-on{background:#fff;border-color:var(--line);}
+.sb-check{flex-shrink:0;width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:1px;transition:all .15s;}
+.sb-factor-body{display:flex;flex-direction:column;gap:3px;}
+.sb-factor-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.sb-factor-label{font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.25;}
+.sb-factor-dir{font-family:'Space Mono',monospace;font-size:10.5px;font-weight:700;white-space:nowrap;flex-shrink:0;}
+.sb-factor-why{font-size:12px;color:var(--inkSoft);line-height:1.45;}
+.sb-foot{font-size:11.5px;color:var(--inkSoft);line-height:1.5;margin:16px 4px 0;}
+button:focus-visible{outline:2px solid var(--teal);outline-offset:2px;}
+@media (max-width:600px){.sb-weigh{grid-template-columns:1fr;}.sb-meter{position:static;display:flex;flex-direction:column;align-items:center;}.sb-panel{padding:18px 14px;}}
+@media (prefers-reduced-motion:reduce){.sb-needle{transition:none;}}
+</style>
+</head>
+<body>
+<div class="sb-root"><div class="sb-wrap">
+  <header class="sb-head">
+    <div class="sb-eyebrow">Summer-born decision · born May 2023 · Milton Keynes</div>
+    <h1 class="sb-h1">The gap that closes</h1>
+    <p class="sb-lead">A summer-born child starts school as the youngest in the room — and the data shows a real early disadvantage that fades to almost nothing by adulthood. Explore the evidence behind the Reception 2027-vs-2028 decision.</p>
+  </header>
+  <nav class="sb-tabs" id="tabs"></nav>
+  <main class="sb-panel" id="panel"></main>
+  <footer class="sb-foot">Sources: IFS (Crawford, Dearden &amp; Greaves); DfE summer-born research &amp; admissions guidance; Root et al. 2024 (Eur. Child Adolesc. Psychiatry); Dee &amp; Sievertsen 2018. Population averages — any individual child may sit anywhere in the distribution.</footer>
+</div></div>
+<div id="sb-tip"></div>
+
+<script>
+"use strict";
+var C={ink:"#23314E",inkSoft:"#5B6781",paper:"#E9EDEE",panel:"#FFFFFF",amber:"#D98A2B",teal:"#2F6F7E",brick:"#B5482E",line:"#CAD3D5",faint:"#DDE4E5"};
+var GAP=[
+ {stage:"Phonics",age:"age 6",gap:13,note:"Year 1 phonics check: ~84% of autumn-born meet the standard vs ~73% of summer-born. By the Year 2 re-check this narrows to ~7pp."},
+ {stage:"KS1",age:"age 7",gap:25,note:"Expected level at Key Stage 1 — the widest gap of all. Boys 24.9pp and girls 26.4pp less likely to reach it than autumn-born peers."},
+ {stage:"GCSE",age:"age 16",gap:6.4,note:"Five+ GCSEs at grade 4/C or above: 53.7% of summer-born vs ~60% of autumn-born. Roughly a quarter of the KS1 gap."},
+ {stage:"University",age:"age 18",gap:2,note:"~2pp less likely to enter university at 18/19."},
+ {stage:"Russell Grp",age:"age 18",gap:1.5,note:"~1.5pp less likely to attend a Russell Group university."},
+ {stage:"Adulthood",age:"30s",gap:0.3,note:"IFS: childhood gaps 'do not lead to pervasive differences in adulthood'. Earnings, occupation and health differences are negligible."}
+];
+var HEAD=[{stage:"Phonics (age 6)",autumn:84,summer:73},{stage:"GCSE 5+ (age 16)",autumn:60,summer:53.7}];
+var RISK=[
+ {label:"ADHD diagnosis",rr:1.38,ci:"95% CI 1.36-1.52",note:"Youngest in the year are ~38% more likely to be diagnosed with ADHD (Root et al. 2024, 32 studies)."},
+ {label:"ADHD medication",rr:1.28,ci:"95% CI 1.21-1.36",note:"~28% more likely to be prescribed ADHD medication. Relative age is NOT linked to ADHD persisting at follow-up - some diagnoses reflect immaturity."},
+ {label:"SEN label (age 11)",rr:1.76,ci:"12.5% vs 7.1%",note:"Derived from IFS: 12.5% of summer-born vs 7.1% of autumn-born carry a mild-SEN label at age 11 - a relative risk of ~1.76."}
+];
+var SEN=[{group:"Autumn-born",pct:7.1},{group:"Summer-born",pct:12.5}];
+var APPROVAL=[{year:"2016",pct:78},{year:"2023",pct:95}];
+var FACTORS=[
+ {id:"sharp",label:"Academically sharp",w:-3,on:true,why:"The single strongest argument against delaying. Benefits of delay accrue to immature children; for a bright child the penalty is smallest and an extra pre-school year risks boredom."},
+ {id:"content",label:"Content everywhere except nursery",w:-2,on:true,why:"Weak evidence of unreadiness. Dislike of one setting that doesn't generalise points to a setting-specific issue, not a global readiness gap."},
+ {id:"smaller",label:"Physically smaller than peers",w:1.5,on:true,why:"The main factor that modestly favours delay - chiefly sport confidence and avoiding under-selection. But size is driven more by maturity and sex than by relative age."},
+ {id:"practical",label:"Avoid secondary out-of-cohort risk + extra cost",w:-1,on:true,why:"A full delay means re-requesting out-of-cohort at age 11 with no right of appeal, plus a year of childhood cost. Staying in-cohort sidesteps both."},
+ {id:"premature",label:"Was born prematurely",w:3,on:false,why:"The strongest evidence-based moderator. If his May birth followed an early arrival, his 'corrected' age may belong in the year below - and the case for delay strengthens sharply."},
+ {id:"immature",label:"Can't separate / self-regulate in ANY setting",w:3,on:false,why:"A genuine readiness red flag - distinct from disliking one nursery. If immaturity shows across all environments, delay becomes much more defensible."}
+];
+var tip=document.getElementById("sb-tip");
+function showTip(html,x,y){tip.innerHTML=html;tip.classList.add("on");var w=tip.offsetWidth,h=tip.offsetHeight;var px=x+14,py=y+14;if(px+w>window.innerWidth-8)px=x-w-14;if(py+h>window.innerHeight-8)py=y-h-14;tip.style.left=px+"px";tip.style.top=py+"px";}
+function hideTip(){tip.classList.remove("on");}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function bindTips(host){host.querySelectorAll("[data-tip]").forEach(function(el){el.addEventListener("mousemove",function(ev){showTip(el.getAttribute("data-tip"),ev.clientX,ev.clientY);});el.addEventListener("mouseleave",hideTip);});}
+
+function chartGap(){
+ var W=700,H=300,pl=50,pr=20,pt=20,pb=44,pw=W-pl-pr,ph=H-pt-pb,maxY=28,n=GAP.length;
+ var x=function(i){return pl+(n===1?0:i*pw/(n-1));};var y=function(v){return pt+(1-v/maxY)*ph;};var s="";
+ [0,5,10,15,20,25].forEach(function(g){var yy=y(g);s+='<line x1="'+pl+'" y1="'+yy+'" x2="'+(W-pr)+'" y2="'+yy+'" stroke="'+C.faint+'"/><text x="'+(pl-8)+'" y="'+(yy+4)+'" text-anchor="end" font-family="Space Mono,monospace" font-size="12" fill="'+C.inkSoft+'">'+g+'pp</text>';});
+ var top="M "+x(0)+" "+y(GAP[0].gap);for(var i=1;i<n;i++)top+=" L "+x(i)+" "+y(GAP[i].gap);
+ var area=top+" L "+x(n-1)+" "+y(0)+" L "+x(0)+" "+y(0)+" Z";
+ s+='<defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="'+C.amber+'" stop-opacity="0.45"/><stop offset="100%" stop-color="'+C.amber+'" stop-opacity="0.04"/></linearGradient></defs>';
+ s+='<path d="'+area+'" fill="url(#gf)"/><path d="'+top+'" fill="none" stroke="'+C.amber+'" stroke-width="2.5"/>';
+ GAP.forEach(function(d,i){s+='<text x="'+x(i)+'" y="'+(H-22)+'" text-anchor="middle" font-family="Space Mono,monospace" font-size="11.5" fill="'+C.inkSoft+'">'+esc(d.stage)+'</text>';
+   var th='<div class="sb-tip-h">'+esc(d.stage)+' &middot; '+esc(d.age)+'</div><div class="sb-tip-n" style="color:'+C.amber+'">Summer-born disadvantage: '+d.gap+' pp</div><div class="sb-tip-b">'+esc(d.note)+'</div>';
+   s+='<circle class="sb-dot" cx="'+x(i)+'" cy="'+y(d.gap)+'" r="4" fill="'+C.amber+'"/><circle class="sb-hit" data-tip=\''+th+'\' cx="'+x(i)+'" cy="'+y(d.gap)+'" r="16"/>';});
+ return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Attainment gap closing with age">'+s+'</svg>';
+}
+function chartHead(){
+ var W=700,H=300,pl=50,pr=20,pt=20,pb=44,pw=W-pl-pr,ph=H-pt-pb,maxY=100,n=HEAD.length;var y=function(v){return pt+(1-v/maxY)*ph;};var s="";
+ [0,25,50,75,100].forEach(function(g){var yy=y(g);s+='<line x1="'+pl+'" y1="'+yy+'" x2="'+(W-pr)+'" y2="'+yy+'" stroke="'+C.faint+'"/><text x="'+(pl-8)+'" y="'+(yy+4)+'" text-anchor="end" font-family="Space Mono,monospace" font-size="12" fill="'+C.inkSoft+'">'+g+'%</text>';});
+ var bw=54,gp=10,group=bw*2+gp;
+ HEAD.forEach(function(d,i){var cx=pl+pw*(i+0.5)/n;var pairs=[{x:cx-group/2,v:d.autumn,c:C.teal,nm:"Autumn-born (oldest)"},{x:cx-group/2+bw+gp,v:d.summer,c:C.amber,nm:"Summer-born (youngest)"}];
+   pairs.forEach(function(p){var by=y(p.v),bh=pt+ph-by;var th='<div class="sb-tip-h">'+esc(d.stage)+'</div><div class="sb-tip-n" style="color:'+p.c+'">'+p.nm+': '+p.v+'%</div>';
+     s+='<rect class="sb-bar" data-tip=\''+th+'\' x="'+p.x+'" y="'+by+'" width="'+bw+'" height="'+bh+'" rx="3" fill="'+p.c+'"/><text x="'+(p.x+bw/2)+'" y="'+(by-6)+'" text-anchor="middle" font-family="Space Mono,monospace" font-size="11" fill="'+C.inkSoft+'">'+p.v+'</text>';});
+   s+='<text x="'+cx+'" y="'+(H-22)+'" text-anchor="middle" font-family="Space Mono,monospace" font-size="11.5" fill="'+C.inkSoft+'">'+esc(d.stage)+'</text>';});
+ return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Head to head attainment">'+s+'</svg>';
+}
+function chartRisk(){
+ var W=700,H=240,pl=140,pr=30,pt=14,pb=34,pw=W-pl-pr,ph=H-pt-pb,maxX=2,n=RISK.length;var x=function(v){return pl+v/maxX*pw;};var s="";
+ [0,0.5,1,1.5,2].forEach(function(g){var xx=x(g);s+='<line x1="'+xx+'" y1="'+pt+'" x2="'+xx+'" y2="'+(pt+ph)+'" stroke="'+C.faint+'"/><text x="'+xx+'" y="'+(H-12)+'" text-anchor="middle" font-family="Space Mono,monospace" font-size="12" fill="'+C.inkSoft+'">'+g.toFixed(1)+'x</text>';});
+ var bh=30,step=ph/n;
+ RISK.forEach(function(d,i){var by=pt+i*step+(step-bh)/2;var th='<div class="sb-tip-h">'+esc(d.label)+'</div><div class="sb-tip-n" style="color:'+C.brick+'">Relative risk: '+d.rr+'x</div><div class="sb-tip-b">'+esc(d.ci)+'<br>'+esc(d.note)+'</div>';
+   s+='<rect class="sb-bar" data-tip=\''+th+'\' x="'+pl+'" y="'+by+'" width="'+(x(d.rr)-pl)+'" height="'+bh+'" rx="4" fill="'+C.brick+'"/><text x="'+(x(d.rr)+8)+'" y="'+(by+bh/2+4)+'" font-family="Space Mono,monospace" font-size="12" font-weight="700" fill="'+C.brick+'">'+d.rr+'x</text><text x="'+(pl-12)+'" y="'+(by+bh/2+4)+'" text-anchor="end" font-size="12.5" fill="'+C.ink+'">'+esc(d.label)+'</text>';});
+ s+='<line x1="'+x(1)+'" y1="'+(pt-2)+'" x2="'+x(1)+'" y2="'+(pt+ph+2)+'" stroke="'+C.ink+'" stroke-width="1.5" stroke-dasharray="4 4"/><text x="'+x(1)+'" y="'+(pt-4)+'" text-anchor="middle" font-size="10.5" font-family="Space Mono,monospace" fill="'+C.ink+'">no difference</text>';
+ return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Diagnosis relative risk">'+s+'</svg>';
+}
+function chartSen(){
+ var W=700,H=190,pl=50,pr=20,pt=16,pb=34,pw=W-pl-pr,ph=H-pt-pb,maxY=14,n=SEN.length;var y=function(v){return pt+(1-v/maxY)*ph;};var s="";
+ [0,7,14].forEach(function(g){var yy=y(g);s+='<line x1="'+pl+'" y1="'+yy+'" x2="'+(W-pr)+'" y2="'+yy+'" stroke="'+C.faint+'"/><text x="'+(pl-8)+'" y="'+(yy+4)+'" text-anchor="end" font-family="Space Mono,monospace" font-size="12" fill="'+C.inkSoft+'">'+g+'%</text>';});
+ var bw=120;
+ SEN.forEach(function(d,i){var cx=pl+pw*(i+0.5)/n,bx=cx-bw/2,by=y(d.pct),bh=pt+ph-by,col=i===0?C.teal:C.brick;var th='<div class="sb-tip-h">'+esc(d.group)+'</div><div class="sb-tip-n" style="color:'+col+'">Mild-SEN label: '+d.pct+'%</div>';
+   s+='<rect class="sb-bar" data-tip=\''+th+'\' x="'+bx+'" y="'+by+'" width="'+bw+'" height="'+bh+'" rx="3" fill="'+col+'"/><text x="'+cx+'" y="'+(by-6)+'" text-anchor="middle" font-family="Space Mono,monospace" font-size="12" fill="'+C.inkSoft+'">'+d.pct+'%</text><text x="'+cx+'" y="'+(H-12)+'" text-anchor="middle" font-size="12.5" fill="'+C.ink+'">'+esc(d.group)+'</text>';});
+ return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="SEN label by birth season">'+s+'</svg>';
+}
+function chartApproval(){
+ var W=700,H=280,pl=50,pr=30,pt=24,pb=40,pw=W-pl-pr,ph=H-pt-pb,minY=60,maxY=100,n=APPROVAL.length;var x=function(i){return pl+(n===1?0:i*pw/(n-1));};var y=function(v){return pt+(1-(v-minY)/(maxY-minY))*ph;};var s="";
+ [60,70,80,90,100].forEach(function(g){var yy=y(g);s+='<line x1="'+pl+'" y1="'+yy+'" x2="'+(W-pr)+'" y2="'+yy+'" stroke="'+C.faint+'"/><text x="'+(pl-8)+'" y="'+(yy+4)+'" text-anchor="end" font-family="Space Mono,monospace" font-size="12" fill="'+C.inkSoft+'">'+g+'%</text>';});
+ var path="M "+x(0)+" "+y(APPROVAL[0].pct);for(var i=1;i<n;i++)path+=" L "+x(i)+" "+y(APPROVAL[i].pct);
+ s+='<path d="'+path+'" fill="none" stroke="'+C.teal+'" stroke-width="3"/>';
+ APPROVAL.forEach(function(d,i){var th='<div class="sb-tip-h">'+esc(d.year)+'</div><div class="sb-tip-n" style="color:'+C.teal+'">Requests agreed: '+d.pct+'%</div>';
+   s+='<circle class="sb-bar" data-tip=\''+th+'\' cx="'+x(i)+'" cy="'+y(d.pct)+'" r="6" fill="'+C.teal+'"/><text x="'+x(i)+'" y="'+(y(d.pct)-14)+'" text-anchor="middle" font-family="Space Mono,monospace" font-size="14" font-weight="700" fill="'+C.teal+'">'+d.pct+'%</text><text x="'+x(i)+'" y="'+(H-16)+'" text-anchor="middle" font-family="Space Mono,monospace" font-size="13" fill="'+C.inkSoft+'">'+esc(d.year)+'</text>';});
+ return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Approval rate trend">'+s+'</svg>';
+}
+var state={tab:"gap",gapView:"gap",factors:FACTORS.map(function(f){return{id:f.id,on:f.on};})};
+var TABS=[{id:"gap",label:"Attainment gap"},{id:"risk",label:"Diagnosis risk"},{id:"approval",label:"Approval odds"},{id:"weigh",label:"Weigh it up"}];
+function renderTabs(){var t=document.getElementById("tabs");t.innerHTML="";TABS.forEach(function(tb){var b=document.createElement("button");b.className="sb-tab"+(state.tab===tb.id?" is-on":"");b.textContent=tb.label;b.onclick=function(){state.tab=tb.id;renderTabs();renderPanel();};t.appendChild(b);});}
+function statHtml(v,l,c){return '<div class="sb-stat"><div class="sb-stat-v" style="color:'+(c||C.ink)+'">'+v+'</div><div class="sb-stat-l">'+l+'</div></div>';}
+function renderPanel(){
+ var p=document.getElementById("panel");var h="";
+ if(state.tab==="gap"){
+   h+='<div class="sb-row-between"><div><h2 class="sb-h2">The disadvantage closes with age</h2><p class="sb-sub">Summer-born vs autumn-born, percentage points. Hover any point for the source.</p></div><div class="sb-seg"><button class="sb-segbtn'+(state.gapView==="gap"?" is-on":"")+'" data-v="gap">The gap</button><button class="sb-segbtn'+(state.gapView==="head"?" is-on":"")+'" data-v="head">Head-to-head</button></div></div>';
+   h+='<div class="sb-chartbox">'+(state.gapView==="gap"?chartGap():chartHead())+'</div>';
+   if(state.gapView==="gap"){h+='<div class="sb-stats">'+statHtml("25pp","gap at age 7 (KS1) - the widest",C.amber)+statHtml("6.4pp","gap by GCSE",C.ink)+statHtml("~0","gap in adult earnings & health",C.teal)+'</div>';}
+   else{h+='<p class="sb-note">% reaching the benchmark at each stage. The bars sit far apart at age 6 and have almost converged by GCSE - the same story as the gap line, shown as raw attainment.</p>';}
+   h+='<div class="sb-legend"><span class="sb-chip"><i style="background:'+C.amber+'"></i>Summer-born - youngest in year (your son)</span><span class="sb-chip"><i style="background:'+C.teal+'"></i>Autumn-born - oldest in year</span></div>';
+ } else if(state.tab==="risk"){
+   h+='<h2 class="sb-h2">Being youngest inflates diagnosis risk</h2><p class="sb-sub">Relative risk for the youngest vs oldest in a year. 1.0 means no difference. Hover for detail.</p><div class="sb-chartbox">'+chartRisk()+'</div>';
+   h+='<p class="sb-note">Every bar sits to the right of the "no difference" line: the youngest are systematically more likely to be diagnosed and medicated. The mechanism is age-related immaturity being misread as disorder - not necessarily a real condition.</p>';
+   h+='<h3 class="sb-h3">Mild-SEN label at age 11</h3><div class="sb-chartbox">'+chartSen()+'</div>';
+ } else if(state.tab==="approval"){
+   h+='<h2 class="sb-h2">Your odds of a delay being granted</h2><p class="sb-sub">Share of full-year delay requests agreed by councils in England (DfE research).</p><div class="sb-chartbox">'+chartApproval()+'</div>';
+   h+='<div class="sb-stats">'+statHtml("95%","of requests agreed (2023), up from 78% in 2016",C.teal)+statHtml("28%","of councils now agree every request",C.ink)+statHtml("0","statutory right of appeal if refused",C.brick)+'</div>';
+   h+='<p class="sb-note"><strong>Important caveats for Milton Keynes.</strong> Most MK schools are academies that decide for themselves, so the national 95% is only a proxy - no MK-specific figures are published. A delay agreed for Reception does <em>not</em> bind the secondary school: you must request out-of-cohort again at age 11. Whatever you decide, apply for the normal 2027 cohort by <strong>15 January 2027</strong> as a safety net.</p>';
+ } else if(state.tab==="weigh"){ h+=renderWeigh(); }
+ p.innerHTML=h;bindTips(p);
+ if(state.tab==="gap"){p.querySelectorAll(".sb-segbtn").forEach(function(b){b.onclick=function(){state.gapView=b.getAttribute("data-v");renderPanel();};});}
+ if(state.tab==="weigh"){p.querySelectorAll(".sb-factor").forEach(function(b){b.onclick=function(){var id=b.getAttribute("data-id");var f=state.factors.find(function(x){return x.id===id;});f.on=!f.on;renderPanel();};});}
+}
+function renderWeigh(){
+ var score=0;state.factors.forEach(function(sf){var def=FACTORS.find(function(x){return x.id===sf.id;});if(sf.on)score+=def.w;});
+ var clamped=Math.max(-6,Math.min(6,score));var angle=clamped/6*78;var verdict,vcolor;
+ if(score<=-2){verdict="Leans toward starting on time - September 2027";vcolor=C.teal;}
+ else if(score>=2){verdict="Leans toward delaying to September 2028";vcolor=C.amber;}
+ else{verdict="Finely balanced - gather the decisive facts first";vcolor=C.ink;}
+ var cx=160,cy=150,r=120;var nx=cx+r*Math.sin(angle*Math.PI/180),ny=cy-r*Math.cos(angle*Math.PI/180);
+ var h='<h2 class="sb-h2">Weigh it up for your son</h2><p class="sb-sub">Toggle the factors that apply. The needle reflects how this report weighs each one. It\'s a thinking aid - not a verdict.</p><div class="sb-weigh"><div class="sb-meter"><svg viewBox="0 0 320 190" style="width:100%;max-width:340px" role="img" aria-label="Decision needle">';
+ h+='<path d="M 40 150 A 120 120 0 0 1 160 30" fill="none" stroke="'+C.teal+'" stroke-width="14" stroke-linecap="round" opacity="0.85"/><path d="M 160 30 A 120 120 0 0 1 280 150" fill="none" stroke="'+C.amber+'" stroke-width="14" stroke-linecap="round" opacity="0.85"/><line x1="160" y1="30" x2="160" y2="46" stroke="'+C.panel+'" stroke-width="2"/>';
+ h+='<line class="sb-needle" x1="'+cx+'" y1="'+cy+'" x2="'+nx+'" y2="'+ny+'" stroke="'+C.ink+'" stroke-width="3.5" stroke-linecap="round"/><circle cx="'+cx+'" cy="'+cy+'" r="9" fill="'+C.ink+'"/><circle cx="'+cx+'" cy="'+cy+'" r="3.5" fill="'+C.panel+'"/>';
+ h+='<text x="44" y="178" font-size="11" font-family="Space Mono,monospace" fill="'+C.teal+'">START 2027</text><text x="214" y="178" font-size="11" font-family="Space Mono,monospace" fill="'+C.amber+'">DELAY 2028</text></svg>';
+ h+='<div class="sb-verdict" style="border-color:'+vcolor+'"><div class="sb-verdict-l">Where it points</div><div class="sb-verdict-v" style="color:'+vcolor+'">'+esc(verdict)+'</div></div></div><div class="sb-factors">';
+ state.factors.forEach(function(sf){var def=FACTORS.find(function(x){return x.id===sf.id;});var col=def.w<0?C.teal:C.amber;var dots=Math.abs(def.w)>=3?" &bull;&bull;":Math.abs(def.w)>=1.5?" &bull;":"";
+   h+='<button class="sb-factor'+(sf.on?" is-on":"")+'" data-id="'+def.id+'" aria-pressed="'+sf.on+'"><span class="sb-check" style="border-color:'+(sf.on?col:C.line)+';background:'+(sf.on?col:"transparent")+'">'+(sf.on?"\u2713":"")+'</span><span class="sb-factor-body"><span class="sb-factor-top"><span class="sb-factor-label">'+esc(def.label)+'</span><span class="sb-factor-dir" style="color:'+col+'">'+(def.w<0?"&rarr; start":"&rarr; delay")+dots+'</span></span><span class="sb-factor-why">'+esc(def.why)+'</span></span></button>';});
+ h+='</div></div><p class="sb-note">The default selections describe the boy in the report - academically sharp, content outside nursery, physically smaller. That combination points to <strong>starting on time with active monitoring</strong>. The two toggles that flip the picture are <em>prematurity</em> and <em>genuine cross-setting immaturity</em>: switch either on and the needle swings toward delay.</p>';
+ return h;
+}
+renderTabs();renderPanel();
+</script>
+</body>
+</html>
