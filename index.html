@@ -53,6 +53,13 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:'Hanken Grote
 .sb-verdict{background:var(--paper);border-left:3px solid;border-radius:10px;padding:12px 14px;margin-top:6px;}
 .sb-verdict-l{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--inkSoft);}
 .sb-verdict-v{font-family:'Fraunces',serif;font-size:17px;font-weight:600;line-height:1.2;margin-top:3px;}
+.sb-activity{background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:13px 14px;margin-bottom:10px;}
+.sb-activity-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:9px;}
+.sb-activity-title{font-size:13.5px;font-weight:700;color:var(--ink);}
+.sb-activity-score{font-family:'Space Mono',monospace;font-size:10.5px;font-weight:700;color:var(--amber);white-space:nowrap;}
+.sb-activity input{width:100%;accent-color:var(--amber);cursor:pointer;}
+.sb-activity-scale{display:flex;justify-content:space-between;gap:8px;margin-top:4px;font-family:'Space Mono',monospace;font-size:9.5px;color:var(--inkSoft);text-transform:uppercase;}
+.sb-activity-text{font-size:12px;line-height:1.45;color:var(--inkSoft);margin-top:8px;}
 .sb-factors{display:flex;flex-direction:column;gap:8px;}
 .sb-factor{display:flex;gap:11px;text-align:left;background:var(--paper);border:1px solid transparent;border-radius:11px;padding:12px 13px;cursor:pointer;transition:border-color .15s,background .15s;font-family:inherit;width:100%;}
 .sb-factor:hover{border-color:var(--line);}
@@ -109,6 +116,13 @@ var FACTORS=[
  {id:"premature",label:"Was born prematurely",w:3,on:false,why:"The strongest evidence-based moderator. If his May birth followed an early arrival, his 'corrected' age may belong in the year below - and the case for delay strengthens sharply."},
  {id:"immature",label:"Can't separate / self-regulate in ANY setting",w:3,on:false,why:"A genuine readiness red flag - distinct from disliking one nursery. If immaturity shows across all environments, delay becomes much more defensible."}
 ];
+var ACTIVITY=[
+ {label:"Very steady",w:-1.5,why:"Low activity nudges toward starting because classroom settling risk is lower."},
+ {label:"Steady",w:-0.75,why:"A mostly steady profile slightly reduces the readiness concern."},
+ {label:"Balanced",w:0,why:"Typical activity does not move the decision either way."},
+ {label:"Active",w:0.9,why:"Higher movement and impulsivity modestly favour delay if it affects group routines."},
+ {label:"Highly active",w:1.8,why:"High activity pushes toward delay when it consistently makes settling, listening or transitions hard."}
+];
 var tip=document.getElementById("sb-tip");
 function showTip(html,x,y){tip.innerHTML=html;tip.classList.add("on");var w=tip.offsetWidth,h=tip.offsetHeight;var px=x+14,py=y+14;if(px+w>window.innerWidth-8)px=x-w-14;if(py+h>window.innerHeight-8)py=y-h-14;tip.style.left=px+"px";tip.style.top=py+"px";}
 function hideTip(){tip.classList.remove("on");}
@@ -164,7 +178,7 @@ function chartApproval(){
    s+='<circle class="sb-bar" data-tip=\''+th+'\' cx="'+x(i)+'" cy="'+y(d.pct)+'" r="6" fill="'+C.teal+'"/><text x="'+x(i)+'" y="'+(y(d.pct)-14)+'" text-anchor="middle" font-family="Space Mono,monospace" font-size="14" font-weight="700" fill="'+C.teal+'">'+d.pct+'%</text><text x="'+x(i)+'" y="'+(H-16)+'" text-anchor="middle" font-family="Space Mono,monospace" font-size="13" fill="'+C.inkSoft+'">'+esc(d.year)+'</text>';});
  return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Approval rate trend">'+s+'</svg>';
 }
-var state={tab:"gap",gapView:"gap",factors:FACTORS.map(function(f){return{id:f.id,on:f.on};})};
+var state={tab:"gap",gapView:"gap",activity:2,factors:FACTORS.map(function(f){return{id:f.id,on:f.on};})};
 var TABS=[{id:"gap",label:"Attainment gap"},{id:"risk",label:"Diagnosis risk"},{id:"approval",label:"Approval odds"},{id:"weigh",label:"Weigh it up"}];
 function renderTabs(){var t=document.getElementById("tabs");t.innerHTML="";TABS.forEach(function(tb){var b=document.createElement("button");b.className="sb-tab"+(state.tab===tb.id?" is-on":"");b.textContent=tb.label;b.onclick=function(){state.tab=tb.id;renderTabs();renderPanel();};t.appendChild(b);});}
 function statHtml(v,l,c){return '<div class="sb-stat"><div class="sb-stat-v" style="color:'+(c||C.ink)+'">'+v+'</div><div class="sb-stat-l">'+l+'</div></div>';}
@@ -187,10 +201,11 @@ function renderPanel(){
  } else if(state.tab==="weigh"){ h+=renderWeigh(); }
  p.innerHTML=h;bindTips(p);
  if(state.tab==="gap"){p.querySelectorAll(".sb-segbtn").forEach(function(b){b.onclick=function(){state.gapView=b.getAttribute("data-v");renderPanel();};});}
- if(state.tab==="weigh"){p.querySelectorAll(".sb-factor").forEach(function(b){b.onclick=function(){var id=b.getAttribute("data-id");var f=state.factors.find(function(x){return x.id===id;});f.on=!f.on;renderPanel();};});}
+ if(state.tab==="weigh"){p.querySelectorAll(".sb-factor").forEach(function(b){b.onclick=function(){var id=b.getAttribute("data-id");var f=state.factors.find(function(x){return x.id===id;});f.on=!f.on;renderPanel();};});var a=p.querySelector("#activity-scale");if(a){a.oninput=function(){state.activity=Number(a.value);renderPanel();};}}
 }
 function renderWeigh(){
  var score=0;state.factors.forEach(function(sf){var def=FACTORS.find(function(x){return x.id===sf.id;});if(sf.on)score+=def.w;});
+ var activity=ACTIVITY[state.activity]||ACTIVITY[2];score+=activity.w;
  var clamped=Math.max(-6,Math.min(6,score));var angle=clamped/6*78;var verdict,vcolor;
  if(score<=-2){verdict="Leans toward starting on time - September 2027";vcolor=C.teal;}
  else if(score>=2){verdict="Leans toward delaying to September 2028";vcolor=C.amber;}
@@ -201,9 +216,10 @@ function renderWeigh(){
  h+='<line class="sb-needle" x1="'+cx+'" y1="'+cy+'" x2="'+nx+'" y2="'+ny+'" stroke="'+C.ink+'" stroke-width="3.5" stroke-linecap="round"/><circle cx="'+cx+'" cy="'+cy+'" r="9" fill="'+C.ink+'"/><circle cx="'+cx+'" cy="'+cy+'" r="3.5" fill="'+C.panel+'"/>';
  h+='<text x="44" y="178" font-size="11" font-family="Space Mono,monospace" fill="'+C.teal+'">START 2027</text><text x="214" y="178" font-size="11" font-family="Space Mono,monospace" fill="'+C.amber+'">DELAY 2028</text></svg>';
  h+='<div class="sb-verdict" style="border-color:'+vcolor+'"><div class="sb-verdict-l">Where it points</div><div class="sb-verdict-v" style="color:'+vcolor+'">'+esc(verdict)+'</div></div></div><div class="sb-factors">';
+ h+='<div class="sb-activity"><div class="sb-activity-head"><span class="sb-activity-title">Activity level</span><span class="sb-activity-score">'+(activity.w===0?"neutral":(activity.w>0?"+":"")+activity.w.toFixed(1)+" nudge")+'</span></div><input id="activity-scale" type="range" min="0" max="4" step="1" value="'+state.activity+'" aria-label="Activity level"><div class="sb-activity-scale"><span>low</span><span>high</span></div><div class="sb-activity-text"><strong>'+esc(activity.label)+'.</strong> '+esc(activity.why)+' This is an activity and self-regulation spectrum, not a diagnostic label.</div></div>';
  state.factors.forEach(function(sf){var def=FACTORS.find(function(x){return x.id===sf.id;});var col=def.w<0?C.teal:C.amber;var dots=Math.abs(def.w)>=3?" &bull;&bull;":Math.abs(def.w)>=1.5?" &bull;":"";
    h+='<button class="sb-factor'+(sf.on?" is-on":"")+'" data-id="'+def.id+'" aria-pressed="'+sf.on+'"><span class="sb-check" style="border-color:'+(sf.on?col:C.line)+';background:'+(sf.on?col:"transparent")+'">'+(sf.on?"\u2713":"")+'</span><span class="sb-factor-body"><span class="sb-factor-top"><span class="sb-factor-label">'+esc(def.label)+'</span><span class="sb-factor-dir" style="color:'+col+'">'+(def.w<0?"&rarr; start":"&rarr; delay")+dots+'</span></span><span class="sb-factor-why">'+esc(def.why)+'</span></span></button>';});
- h+='</div></div><p class="sb-note">The default selections describe the boy in the report - academically sharp, content outside nursery, physically smaller. That combination points to <strong>starting on time with active monitoring</strong>. The two toggles that flip the picture are <em>prematurity</em> and <em>genuine cross-setting immaturity</em>: switch either on and the needle swings toward delay.</p>';
+ h+='</div></div><p class="sb-note">The default selections describe the boy in the report - academically sharp, content outside nursery, physically smaller, with a balanced activity level. That combination points to <strong>starting on time with active monitoring</strong>. The factors that can flip the picture are <em>prematurity</em>, <em>genuine cross-setting immaturity</em>, or a consistently high activity level that affects settling across settings.</p>';
  return h;
 }
 renderTabs();renderPanel();
